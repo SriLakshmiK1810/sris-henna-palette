@@ -10,20 +10,29 @@ const SESSION_SECONDS = 8 * 60 * 60;
 const MAX_BODY = 1024 * 1024;
 const storageBucket = () => process.env.SUPABASE_STORAGE_BUCKET || 'portfolio-images';
 
-function getConfig() {
+function getSupabaseConfig() {
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+  const missing = [];
+  if (!url) missing.push('SUPABASE_URL or VITE_SUPABASE_URL');
+  if (!key) missing.push('SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY');
+  if (missing.length) throw Object.assign(new Error(`Server configuration is incomplete: set ${missing.join(', ')}.`), { statusCode: 503, code: 'SUPABASE_CONFIG_MISSING', missing });
+  let parsedUrl;
+  try { parsedUrl = new URL(url); } catch { throw Object.assign(new Error('SUPABASE_URL must be a valid HTTPS project URL.'), { statusCode: 503, code: 'SUPABASE_URL_INVALID' }); }
+  if (parsedUrl.protocol !== 'https:') throw Object.assign(new Error('SUPABASE_URL must be an HTTPS project URL.'), { statusCode: 503, code: 'SUPABASE_URL_INVALID' });
+  if (key.startsWith('sb_publishable_')) throw Object.assign(new Error('The server Supabase key must be a secret/service-role key, not a publishable key.'), { statusCode: 503, code: 'SUPABASE_KEY_INVALID' });
+  return { url: url.replace(/\/$/, ''), key };
+}
+
+function getAdminConfig() {
+  const supabase = getSupabaseConfig();
   const password = process.env.ADMIN_PASSWORD;
   const sessionSecret = process.env.ADMIN_SESSION_SECRET;
   const missing = [];
-  if (!url) missing.push('SUPABASE_URL');
-  if (!key) missing.push('SUPABASE_SERVICE_ROLE_KEY');
   if (!password || password.length < 12 || password === 'replace-with-a-long-unique-password') missing.push('ADMIN_PASSWORD (unique, 12 or more characters)');
   if (!sessionSecret || sessionSecret.length < 32 || sessionSecret.startsWith('replace-with-')) missing.push('ADMIN_SESSION_SECRET (random, 32 or more characters)');
-  if (missing.length) throw Object.assign(new Error(`Server configuration is incomplete: set ${missing.join(', ')}.`), { statusCode: 503 });
-  if (!/^https:\/\//i.test(url)) throw Object.assign(new Error('SUPABASE_URL must be an HTTPS project URL.'), { statusCode: 503 });
-  if (key.startsWith('sb_publishable_')) throw Object.assign(new Error('SUPABASE_SERVICE_ROLE_KEY must be a server-side Supabase key.'), { statusCode: 503 });
-  return { url: url.replace(/\/$/, ''), key, password, sessionSecret };
+  if (missing.length) throw Object.assign(new Error(`Server configuration is incomplete: set ${missing.join(', ')}.`), { statusCode: 503, code: 'ADMIN_CONFIG_MISSING', missing });
+  return { ...supabase, password, sessionSecret };
 }
 
 function headers(config, extra = {}) {
@@ -32,18 +41,19 @@ function headers(config, extra = {}) {
 }
 
 async function supabase(pathname, options = {}) {
-  const config = getConfig();
+  const config = getSupabaseConfig();
   let response;
   try {
     response = await fetch(`${config.url}${pathname}`, { ...options, headers: headers(config, options.headers) });
   } catch {
-    throw Object.assign(new Error('Could not connect to Supabase. Check the project URL and server network access.'), { statusCode: 502 });
+    throw Object.assign(new Error('Could not connect to Supabase. Check the project URL and server network access.'), { statusCode: 502, code: 'SUPABASE_UNREACHABLE' });
   }
   const text = response.status === 204 ? '' : await response.text();
   const body = text ? (() => { try { return JSON.parse(text); } catch { return null; } })() : null;
   if (!response.ok) {
     const error = new Error(body?.message || body?.error || `Supabase request failed (${response.status}).`);
     error.statusCode = response.status;
+    error.code = 'SUPABASE_HTTP_ERROR';
     throw error;
   }
   return body;
@@ -62,7 +72,7 @@ function cookieValue(req) {
 
 function authenticated(req) {
   let config;
-  try { config = getConfig(); } catch { return false; }
+  try { config = getAdminConfig(); } catch { return false; }
   const [payload, signature, extra] = cookieValue(req).split('.');
   if (!payload || !signature || extra) return false;
   const expected = sign(payload, config.sessionSecret);
@@ -137,7 +147,7 @@ function validatePortfolio(data) {
 
 function isOwnedStorageUrl(value) {
   try {
-    const config = getConfig();
+    const config = getSupabaseConfig();
     const url = new URL(value);
     return url.origin === new URL(config.url).origin && url.pathname.startsWith(`/storage/v1/object/public/${storageBucket()}/`);
   } catch { return false; }
@@ -190,7 +200,7 @@ function safeSegment(value) {
 async function signUploads(body) {
   if (!Array.isArray(body.files) || !body.files.length || body.files.length > 30) throw Object.assign(new Error('Upload between 1 and 30 images at a time.'), { statusCode: 400 });
   const folder = String(body.folder || 'designs').split('/').map(safeSegment).join('/');
-  const config = getConfig();
+  const config = getSupabaseConfig();
   const uploads = [];
   for (const file of body.files) {
     const ext = imageType(file.name, file.type);
@@ -218,7 +228,7 @@ async function route(req, res) {
   const method = req.method || 'GET';
   if (pathname === '/api/login' && method === 'POST') {
     checkOrigin(req);
-    const config = getConfig();
+    const config = getAdminConfig();
     const input = await bodyOf(req);
     const candidate = Buffer.from(String(input.password || ''));
     const expected = Buffer.from(config.password);
@@ -283,13 +293,13 @@ async function route(req, res) {
     if (typeof input.image !== 'string') return send(res, 400, { error: 'Image URL is invalid.' });
     const objectPath = storagePathFromUrl(input.image);
     if (!objectPath) return send(res, 200, { ok: true, preserved: true });
-    const config = getConfig();
+    const config = getSupabaseConfig();
     const response = await fetch(`${config.url}/storage/v1/object/${encodeURIComponent(storageBucket())}`, {
       method: 'DELETE', headers: headers(config), body: JSON.stringify({ prefixes: [objectPath] }),
     });
     if (!response.ok && response.status !== 404) {
       const body = await response.json().catch(() => null);
-      throw Object.assign(new Error(body?.message || body?.error || `Could not remove stored image (${response.status}).`), { statusCode: response.status });
+      throw Object.assign(new Error(body?.message || body?.error || `Could not remove stored image (${response.status}).`), { statusCode: response.status, code: 'SUPABASE_HTTP_ERROR' });
     }
     return send(res, 200, { ok: true });
   }
@@ -299,7 +309,11 @@ async function route(req, res) {
 export default async function handler(req, res) {
   try { await route(req, res); }
   catch (error) {
-    if (!res.headersSent) send(res, error.statusCode || 400, { error: error.message || 'Request failed.' });
+    const status = error.statusCode || 400;
+    const code = error.code || 'API_REQUEST_FAILED';
+    const pathname = (() => { try { return new URL(req.url, 'http://localhost').pathname; } catch { return '/invalid-url'; } })();
+    console.error('[api] request failed', JSON.stringify({ path: pathname, method: req.method || 'GET', status, code, missing: error.missing || undefined, upstreamStatus: code === 'SUPABASE_HTTP_ERROR' ? status : undefined }));
+    if (!res.headersSent) send(res, status, { error: error.message || 'Request failed.' });
     else res.destroy();
   }
 }
