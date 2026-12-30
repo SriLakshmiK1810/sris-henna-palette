@@ -1,0 +1,308 @@
+{
+  "categories": [
+    "Minimal",
+    "Palm Length",
+    "Bangle Length",
+    "Mid Length",
+    "Decorative",
+    "3/4th Length",
+    "Elbow Length",
+    "Bridal"
+  ],
+  "routeAliases": {
+    "palm-details": {
+      "targetId": "mini-floral",
+      "title": "Palm Details",
+      "caption": "A balanced palm design with delicate detail.",
+      "description": "A sample inspiration entry. Replace this description with the details for the photo.",
+      "category": "Palm Length",
+      "style": "Floral",
+      "occasion": "Celebration",
+      "workType": "inspiration"
+    },
+    "palm-pattern": {
+      "targetId": "mini-floral",
+      "title": "Palm Pattern",
+      "caption": "A flowing pattern for the palm.",
+      "description": "A sample inspiration entry. Replace this description with the details for the photo.",
+      "category": "Palm Length",
+      "style": "Traditional",
+      "occasion": "Festive",
+      "workType": "inspiration"
+    },
+    "mini-design-04": {
+      "targetId": "mini-design-03",
+      "title": "Minimal Design 04",
+      "caption": "Add a short caption for this design.",
+      "description": "Add a description for this design.",
+      "category": "Minimal",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "workType": "inspiration"
+    }
+  },
+  "items": [
+    {
+      "id": "mini-floral",
+      "image": "/images/mini/design-2/IMG-20261120-WA0012.jpg",
+      "galleryImages": [
+        "/images/mini/design-2/IMG-20261120-WA0012.jpg",
+        "/images/mini/design-2/IMG-20261120-WA0025.jpg",
+        "/images/mini/design-2/IMG-20261120-WA0027.jpg"
+      ],
+      "title": "Mini Floral Design",
+      "caption": "Delicate Floral Mandala",
+      "description": "A beautiful circular floral motif surrounded by intricate petals and fine leafy details. Perfect for those who love minimal yet graceful mehendi designs with a touch of traditional elegance.",
+      "category": "Minimal",
+      "style": "Minimal",
+      "occasion": "Everyday",
+      "featured": true,
+      "workType": "inspiration"
+    },
+    {
+      "id": "palm-design-03",
+      "image": "/images/bangle length/design-1/IMG_20261203_125650229.jpg",
+      "galleryImages": [
+        "/images/bangle length/design-1/IMG_20261203_125650229.jpg",
+        "/images/bangle length/design-1/IMG_20261203_124822506.jpg",
+        "/images/bangle length/design-1/IMG_20261203_131132649.jpg",
+        "/images/bangle length/design-1/IMG_20261203_131230123 (1).jpg"
+      ],
+      "title": "Bangle Length Design 01",
+      "caption": "Elegant Floral Trail",
+      "description": "A delicate floral centerpiece paired with a graceful leafy trail extending across the hand. Fine finger detailing adds a beautiful finishing touch, creating a simple and sophisticated look.",
+      "category": "Bangle Length",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "featured": true,
+      "workType": "inspiration"
+    },
+    {
+      "id": "half-hand-florals",
+      "image": "/images/bangle length/design-2/IMG-20251017-WA0013.jpg",
+      "galleryImages": [
+        "/images/bangle length/design-2/IMG-20251017-WA0013.jpg"
+      ],
+      "title": "Bangle Length Florals",
+      "caption": "Traditional Floral Elegance",
+      "description": "A detailed floral mandala takes centre stage, complemented by delicate patterns along the fingers. The combination of circular motifs and fine detailing creates a charming traditional mehendi look.",
+      "category": "Bangle Length",
+      "style": "Floral",
+      "occasion": "Celebration",
+      "featured": true,
+      "workType": "inspiration"
+    },
+    {
+      "id": "half-hand-design-04",
+      "image": "/images/bangle length/design-3/InShot_20261214_190322397.jpg",
+      "galleryImages": [
+        "/images/bangle length/design-3/InShot_20261214_190322397.jpg"
+      ],
+      "title": "Bangle Length Design 03",
+      "caption": "Intricate Palm Mandalas",
+      "description": "Beautifully detailed circular mandalas bring out the charm of traditional palm mehendi. Fine ornamental borders and delicate patterns create an eye-catching design with a rich artistic finish.",
+      "category": "Bangle Length",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "half-hand-pattern",
+      "image": "/images/bangle length/design4/InShot_20261226_093622423.jpg",
+      "galleryImages": [
+        "/images/bangle length/design4/InShot_20261226_093622423.jpg"
+      ],
+      "title": "Bangle Length Pattern",
+      "caption": "Floral Lattice Patterns",
+      "description": "An intricate combination of floral motifs, delicate mesh patterns and decorative palm detailing. The contrasting pattern arrangements give both hands a beautiful, richly detailed traditional appearance.",
+      "category": "Bangle Length",
+      "style": "Detailed",
+      "occasion": "Festive",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "half-hand-design-01",
+      "image": "/images/half-hand/design-1/IMG_20261108_011305002.jpg",
+      "galleryImages": [
+        "/images/half-hand/design-1/IMG_20261108_011305002.jpg",
+        "/images/half-hand/design-1/IMG_20261108_011325512.jpg"
+      ],
+      "title": "Mid Length Design 01",
+      "caption": "Ornamental Floral Flow",
+      "description": "A graceful arrangement of paisley-inspired curves, floral elements and fine lattice detailing extending along the hand. The flowing composition creates an elegant look with beautiful traditional craftsmanship.",
+      "category": "Mid Length",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "mini-design-03",
+      "image": "/images/mini/design-1/IMG_20251021_105339008.jpg",
+      "galleryImages": [
+        "/images/mini/design-1/IMG_20251021_105339008.jpg",
+        "/images/mini/design-1/IMG_20251021_105407113.jpg"
+      ],
+      "title": "Minimal Design 03",
+      "caption": "Arabic Floral Jaali Mehndi",
+      "description": "A graceful combination of delicate floral motifs and intricate net patterns flowing from the wrist towards the fingers. The beautiful spacing and extended finger detailing create an elegant Arabic-inspired look with a traditional touch.",
+      "category": "Minimal",
+      "style": "arabic",
+      "occasion": "family time",
+      "featured": true,
+      "workType": "inspiration"
+    },
+    {
+      "id": "mini-details",
+      "image": "/images/mini/design-3/InShot_20261226_093440565.jpg",
+      "galleryImages": [
+        "/images/mini/design-3/InShot_20261226_093440565.jpg"
+      ],
+      "title": "Mini Details",
+      "caption": "Traditional Personalized Floral Mehndi",
+      "description": "Beautiful matching palm designs featuring prominent floral mandalas with personalized initials at the centre. Intricate borders and detailed finger patterns complete this coordinated design, making it special for celebrations and memorable occasions.",
+      "category": "Minimal",
+      "style": "Minimal",
+      "occasion": "Celebration",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "mini-design-04-new",
+      "image": "/images/mini/design-4/IMG_20261127_173122717.jpg",
+      "galleryImages": [
+        "/images/mini/design-4/IMG_20261127_173122717.jpg"
+      ],
+      "title": "Minimal Design 04",
+      "caption": "Minimal Arabic Floral Mehndi",
+      "description": "A delicate floral composition with an intricate central motif and fine decorative details extending towards the fingers. Its balanced use of open space and detailed patterns makes it a lovely choice for those who prefer subtle elegance.",
+      "category": "Minimal",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "mini-design-05",
+      "image": "/images/mini/design-5/IMG_20261206_162610712.jpg",
+      "galleryImages": [
+        "/images/mini/design-5/IMG_20261206_162610712.jpg"
+      ],
+      "title": "Minimal Design 05",
+      "caption": "Minimal flowery Mehndi",
+      "description": "A charming arrangement of small floral motifs, leafy elements and delicate finger decorations across both palms with a lotus. The scattered detailing and open spaces create a simple yet artistic look with a beautiful traditional influence.",
+      "category": "Minimal",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "palm-length-design-01",
+      "image": "/images/palm/design-1/IMG_20260926_140716373.jpg",
+      "galleryImages": [
+        "/images/palm/design-1/IMG_20260926_140716373.jpg"
+      ],
+      "title": "Palm Length Design 01",
+      "caption": "Floral Mandala Indo-Arabic Mehndi",
+      "description": "An artistic combination of detailed floral mandalas, flowing paisley-inspired elements and delicate ornamental patterns. The contrasting arrangements across both palms create a rich and graceful design with beautiful traditional detailing.",
+      "category": "Palm Length",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "palm-length-design-02",
+      "image": "/images/palm/design-2/IMG_20261203_232542237.jpg",
+      "galleryImages": [
+        "/images/palm/design-2/IMG_20261203_232542237.jpg"
+      ],
+      "title": "Palm Length Design 02",
+      "caption": "Mandala Mehandi",
+      "description": "A striking circular floral mandala forms the centrepiece, surrounded by intricate rings and ornamental detailing. Beautifully patterned fingers and decorative borders complete this symmetrical design, giving it a timeless traditional appearance.",
+      "category": "Palm Length",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "decorative-reference",
+      "image": "/images/decorative/1795705907693.jpg",
+      "galleryImages": [
+        "/images/decorative/1795705907693.jpg"
+      ],
+      "title": "Decorative Design 01",
+      "caption": "Floral Charm with Delicate Bells",
+      "description": "A graceful floral wrist design featuring delicate hanging bell motifs that add a playful and traditional charm. Tiny knot-like details beautifully connect the elements, creating a dainty bracelet-inspired mehendi pattern.",
+      "category": "Decorative",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "palm-design-04",
+      "image": "/images/decorative/InShot_20261226_094044572.jpg",
+      "galleryImages": [
+        "/images/decorative/InShot_20261226_094044572.jpg"
+      ],
+      "title": "Decorative Design 02",
+      "caption": "Cute Little Moments in Mehandi",
+      "description": "One tiny hand features a charming square mandala filled with delicate diamond-shaped patterns, while the other showcases an adorable Hello Kitty motif decorated with cute bows. A playful combination of traditional geometric artistry and sweet character-inspired detailing.",
+      "category": "Decorative",
+      "style": "Decorative",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "decorative-reference-03",
+      "image": "/images/decorative/IMG_20261206_154906293.jpg",
+      "galleryImages": [
+        "/images/decorative/IMG_20261206_154906293.jpg"
+      ],
+      "title": "Decorative Design 03",
+      "caption": "A Little Heart Full of Love",
+      "description": "A sweet heart-shaped design adorning the tiny hand, personalised with the baby's name and the first initials of both parents. A beautiful keepsake design that celebrates the precious bond of family and the little one's arrival.",
+      "category": "Decorative",
+      "style": "Decorative",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "threefourth-design-reference",
+      "image": "/images/threefourth/InShot_20261214_185958803.jpg",
+      "galleryImages": [
+        "/images/threefourth/InShot_20261214_185958803.jpg"
+      ],
+      "title": "3/4th Length Design",
+      "caption": "Floral Elegance in Every Detail",
+      "description": "An elaborate three-quarter-length mehendi design combining varied traditional patterns, intricate fillings and beautifully balanced negative spaces. The palm features a striking arrangement of Arabic-inspired flowers with bold, thick petals, creating a rich yet graceful composition.",
+      "category": "3/4th Length",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "inspiration"
+    },
+    {
+      "id": "long-hand-floral",
+      "image": "/images/threefourth/IMG_20261204_233806113.jpg",
+      "galleryImages": [
+        "/images/threefourth/IMG_20261204_233806113.jpg"
+      ],
+      "title": "Long-Hand Mehendi Design",
+      "caption": "Two Hearts, One Beautiful Bond",
+      "description": "A romantic couple-inspired design featuring both partners' initials enclosed within heart-shaped balloons on the palm, connected with a delicate knot symbolising infinity and everlasting love. Extending from the wrist towards three-quarter hand length, the design combines intricate patterns, detailed fillings and graceful floral elements for a beautifully meaningful finish.",
+      "category": "3/4th Length",
+      "style": "Not specified",
+      "occasion": "Not specified",
+      "featured": false,
+      "workType": "actual"
+    }
+  ]
+}

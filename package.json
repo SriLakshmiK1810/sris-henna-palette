@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "admin": "node admin/server.mjs",
+    "build": "vite build && node scripts/copy-admin.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "migrate:portfolio": "node scripts/migrate-portfolio-to-supabase.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

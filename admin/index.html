@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Admin | Sri’s Henna Palette</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script src="/admin/admin.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar"><a class="brand" href="/admin" aria-label="Sri's Henna Palette admin"><img src="/images/logo.png" alt="Sri's Henna Palette" class="brand-logo" /></a><div class="top-actions"><a href="/" target="_blank" rel="noreferrer">Open website ↗</a><button id="logout" class="quiet hidden" type="button">Sign out</button></div></header>
+      <section id="login" class="login-card">
+        <span class="eyebrow">LOCAL PORTFOLIO MANAGER</span><h1>Welcome back.</h1><p>Sign in to update the designs shown on your website.</p>
+        <form id="login-form"><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required /><button class="primary" type="submit">Sign in</button></form><p id="login-error" class="error" role="alert"></p>
+        <small>This dashboard runs only on this computer.</small>
+      </section>
+      <section id="dashboard" class="hidden">
+        <div class="heading"><div><span class="eyebrow">YOUR COLLECTION</span><h1>Portfolio designs</h1><p>Changes are saved to your local project. Rebuild the website to publish them.</p></div><button id="new-design" class="primary" type="button">＋ Add design</button></div>
+        <section id="overview" class="overview" aria-label="Portfolio overview"></section>
+        <nav class="admin-tabs" aria-label="Admin sections"><button type="button" class="active" data-tab="portfolio-admin">Portfolio</button><button type="button" data-tab="reviews-admin">Reviews &amp; feedback</button><button type="button" data-tab="analytics-admin">Analytics</button></nav>
+        <section id="portfolio-admin">
+        <div class="workspace">
+          <aside class="list-panel"><div class="list-tools"><input id="search" type="search" placeholder="Find a design…" aria-label="Find a design" /><select id="category-filter" aria-label="Filter by category"><option value="">All categories</option></select></div><div id="design-list"></div></aside>
+          <section class="editor-panel"><div id="empty" class="empty"><span>✳</span><h2>Select a design</h2><p>Choose a design to edit details, manage its photos, or preview it.</p></div>
+            <form id="editor" class="hidden">
+              <div class="editor-heading"><div><span class="eyebrow" id="edit-kicker">EDIT DESIGN</span><h2 id="editor-title">Design details</h2></div><div class="editor-actions"><button id="preview" class="secondary" type="button">Preview ↗</button><button id="delete-design" class="danger-outline" type="button">Delete design</button></div></div>
+              <div class="fields"><label>Title<input name="title" required maxlength="100" /></label><label>Category<select name="category" id="category-select"></select></label><label>Style<input name="style" maxlength="80" /></label><label>Occasion<input name="occasion" maxlength="80" /></label><label class="wide">Caption<input name="caption" maxlength="180" /></label><label class="wide">Description<textarea name="description" rows="4" maxlength="1200"></textarea></label><label>Work type<select name="workType"><option value="inspiration">Inspiration / concept</option><option value="actual">Sri’s work</option></select></label><label class="check"><input name="featured" type="checkbox" /> Feature on home page</label></div>
+              <div class="photos-heading"><div><h3>Design photos</h3><p>First photo is the cover image. Drag is not needed; use arrows to reorder.</p></div><label class="upload-button">＋ Add angles<input id="add-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple /></label></div>
+              <div id="photos" class="photo-grid"></div>
+              <div id="upload-previews" class="upload-previews" aria-live="polite"></div>
+              <div class="save-row"><p id="save-message" aria-live="polite"></p><button class="primary" type="submit">Save changes</button></div>
+            </form>
+          </section>
+        </div>
+        </section>
+        <section id="reviews-admin" class="admin-data-panel hidden"><div class="admin-data-heading"><div><span class="eyebrow">CUSTOMER VOICES</span><h2>Reviews &amp; feedback</h2></div><button id="refresh-customer-data" class="secondary" type="button">Refresh</button></div><div class="review-admin-tabs"><button class="active" data-review-status="pending">Pending</button><button data-review-status="approved">Approved</button><button data-review-status="rejected">Rejected</button><button data-review-status="feedback">General feedback</button></div><div id="customer-records" aria-live="polite"></div></section>
+        <section id="analytics-admin" class="admin-data-panel hidden"><div class="admin-data-heading"><div><span class="eyebrow">LIVE SUPABASE DATA</span><h2>Customer analytics</h2></div><button id="refresh-analytics" class="secondary" type="button">Refresh data</button></div><div id="analytics-content" aria-live="polite"></div></section>
+      </section>
+      <footer>Portfolio updates are stored securely in Supabase.</footer>
+    </main>
+    <div id="notification" class="notification hidden" role="status" aria-live="polite">
+      <span class="notice-mark" aria-hidden="true"></span>
+      <div class="notice-copy"><strong id="notice-title"></strong><span id="notice-message"></span></div>
+      <button id="dismiss-notice" class="notice-dismiss" type="button" aria-label="Dismiss notification">×</button>
+      <div id="notice-progress-wrap" class="notice-progress-wrap hidden"><progress id="notice-progress" max="100" value="0"></progress><span id="notice-progress-label">0%</span></div>
+    </div>
+  </body>
+</html>

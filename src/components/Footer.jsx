@@ -19,7 +19,7 @@ export default function Footer() {
 
         <div className="footer-links">
           <Link to="/">Home</Link>
-          <Link to="/portfolio">Portfolio</Link>
+          <Link to="/portfolio">Henna Gallery</Link>
           <Link to="/services">Services</Link>
           <Link to="/contact">Contact</Link>
         </div>

@@ -34,7 +34,7 @@ export default function Navbar() {
       <nav className={open ? "nav-links open" : "nav-links"}>
         {[
           ["Home", "/"],
-          ["Portfolio", "/portfolio"],
+          ["Henna Gallery", "/portfolio"],
           ["Services", "/services"],
           ["About", "/about"],
           ["Contact", "/contact"],

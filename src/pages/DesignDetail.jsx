@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
-import portfolioItems, { portfolioRouteAliases } from "../data/portfolio";
+import DesignReviews from "../components/DesignReviews";
+import usePortfolioData from "../data/usePortfolioData";
 
 export default function DesignDetail() {
   const { designId } = useParams();
@@ -9,6 +10,9 @@ export default function DesignDetail() {
 }
 
 function DesignDetailContent({ designId }) {
+  const portfolioData = usePortfolioData();
+  const portfolioItems = portfolioData.items;
+  const portfolioRouteAliases = portfolioData.routeAliases;
   const navigate = useNavigate();
   const routeAlias = portfolioRouteAliases[designId];
   const resolvedDesignId = routeAlias?.targetId ?? designId;
@@ -68,7 +72,7 @@ function DesignDetailContent({ designId }) {
   return (
     <section className="inner-page design-detail-page">
       <Link to="/portfolio" className="detail-back-link">
-        <ArrowLeft size={18} /> Back to portfolio
+        <ArrowLeft size={18} /> Back to henna gallery
       </Link>
 
       <div className="design-detail-heading">
@@ -157,6 +161,8 @@ function DesignDetailContent({ designId }) {
           <div><dt>Occasion</dt><dd>{design.occasion}</dd></div>
         </dl>
       </div>
+
+      <DesignReviews designId={resolvedDesignId} designTitle={design.title} />
 
       {lightboxOpen && (
         <div

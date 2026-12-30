@@ -2,9 +2,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import portfolioItems, { portfolioCategories } from "../data/portfolio";
+import usePortfolioData from "../data/usePortfolioData";
 
 export default function Portfolio() {
+  const portfolioData = usePortfolioData();
+  const portfolioItems = portfolioData.items;
+  const portfolioCategories = portfolioData.categories;
   const [filter, setFilter] = useState("All");
 
   const categories = ["All", ...portfolioCategories];
@@ -14,8 +17,8 @@ export default function Portfolio() {
 
   return (
     <section className="inner-page">
-      <span className="eyebrow">OUR CREATIVE COLLECTION</span>
-      <h1>Art in every <em>detail.</em></h1>
+      <span className="eyebrow">HENNA GALLERY</span>
+      <h1>Henna <em>Gallery.</em></h1>
       <p className="page-intro">
         A growing collection of henna artistry and inspiration.
       </p>
@@ -85,7 +88,7 @@ export default function Portfolio() {
       )}
 
       <p className="portfolio-note">
-        Portfolio entries are labeled as Sri's work or inspiration / concept.
+        Gallery designs are labeled as Sri's work or inspiration / concept.
       </p>
     </section>
   );

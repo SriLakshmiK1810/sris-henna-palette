@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Flower2, Heart, Sparkles } from "lucide-react";
-import portfolioItems from "../data/portfolio";
-
-const actualWork = portfolioItems.filter(item => item.workType === "actual");
+import usePortfolioData from "../data/usePortfolioData";
 
 export default function About() {
+  const portfolioData = usePortfolioData();
+  const actualWork = portfolioData.items.filter(item => item.workType === "actual");
   return (
     <section className="inner-page about-page">
       <header className="about-heading">
@@ -18,8 +18,9 @@ export default function About() {
 
       <section className="about-artist-panel" aria-labelledby="meet-sri-heading">
         <div className="about-artist-mark">
-          <img src="/images/logo-footer.png" alt="Sri's Henna Palette" />
-          <span><Flower2 size={17} /> Mehendi Artist</span>
+          <Flower2 className="about-artist-flower" size={42} strokeWidth={1} aria-hidden="true" />
+          <img src="/images/logo.png" alt="Sri's Henna Palette original logo" />
+          <span>The Artist Behind the Art</span>
         </div>
         <div className="about-copy">
           <span className="eyebrow">MEET THE ARTIST</span>
@@ -76,7 +77,7 @@ export default function About() {
             <h2>Selected <em>work.</em></h2>
           </div>
           <Link to="/portfolio" className="underlined-link">
-            Browse the portfolio <ArrowUpRight size={18} />
+            Browse the henna gallery <ArrowUpRight size={18} />
           </Link>
         </div>
 
@@ -97,7 +98,7 @@ export default function About() {
           </div>
         ) : (
           <p className="about-work-empty">
-            Sri&apos;s completed designs will appear here as they are added to the portfolio.
+            Sri&apos;s completed designs will appear here as they are added to the gallery.
           </p>
         )}
       </section>

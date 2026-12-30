@@ -2,11 +2,11 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Sparkles, Flower2 } from "lucide-react";
 import { motion } from "framer-motion";
-import portfolioItems from "../data/portfolio";
-
-const featured = portfolioItems.filter(item => item.featured);
+import usePortfolioData from "../data/usePortfolioData";
 
 export default function Home() {
+  const portfolioData = usePortfolioData();
+  const featured = portfolioData.items.filter(item => item.featured);
   return (
     <>
       <section className="hero">

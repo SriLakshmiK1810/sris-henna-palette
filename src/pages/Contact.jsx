@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { portfolioCategories } from "../data/portfolio";
+import CustomerFeedback from "../components/CustomerFeedback";
+import usePortfolioData from "../data/usePortfolioData";
 
 const initialForm = {
   name: "",
@@ -12,11 +13,9 @@ const initialForm = {
   preferences: "",
 };
 
-const lengths = portfolioCategories.filter(
-  category => !["Bridal", "Decorative"].includes(category),
-);
-
 export default function Contact() {
+  const portfolioData = usePortfolioData();
+  const lengths = portfolioData.categories.filter(category => !["Bridal", "Decorative"].includes(category));
   const [form, setForm] = useState(initialForm);
 
   const update = event => {
@@ -143,6 +142,7 @@ export default function Contact() {
       <p className="booking-confirmation-note">
         Submitting an enquiry starts a conversation; bookings and availability are confirmed through direct communication.
       </p>
+      <CustomerFeedback />
     </section>
   );
 }
